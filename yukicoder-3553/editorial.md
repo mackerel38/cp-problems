@@ -1,6 +1,6 @@
 # No.3553 Good Quartet 解説
 
-出典: https://yukicoder.me/problems/no/3553/editorial （2026-12-05、ログイン済み Chrome 経由で取得・再確認済み）
+出典: https://yukicoder.me/problems/no/3553/editorial
 
 良い集合 $A = \{a_1, a_2, a_3, a_4\}$（$a_1 < a_2 < a_3 < a_4$）に対して $T = a_1 + a_2 + a_3 + a_4$ とする。
 

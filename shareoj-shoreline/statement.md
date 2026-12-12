@@ -2,7 +2,6 @@
 
 - Platform: ShareOJ
 - URL: https://www.share-oj.net/problems/4tPFRLzRKJnoSCuA8amNwc
-- Internal UUID: a0ca5b03-bf80-4711-b544-4e6d3f9f01ce
 
 ---
 

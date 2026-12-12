@@ -1,6 +1,6 @@
 # No.3717 GCD LCM GCD 解説
 
-出典: https://yukicoder.me/problems/no/3717/editorial （2026-12-05、ログイン済み Chrome 経由で取得・再確認済み）
+出典: https://yukicoder.me/problems/no/3717/editorial
 
 $P$ は $A$ の順列とする。$B(P)$ は、$P$ の連続する $K$ 個の要素の $\gcd$ の最大値とする。
 

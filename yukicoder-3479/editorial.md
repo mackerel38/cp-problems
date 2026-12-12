@@ -1,6 +1,6 @@
 # No.3479 Regions by Random Points 解説
 
-出典: https://yukicoder.me/problems/no/3479/editorial （2026-12-05、ログイン済み Chrome 経由で取得）
+出典: https://yukicoder.me/problems/no/3479/editorial
 
 $N = 1, 2$ のとき、正方形は領域に分割されないので、求める答えは $1$ である。
 
@@ -27,7 +27,5 @@ $X$ の期待値を求める。異なる $4$ 点を選んだとき、その $4$ 
 （参考：Square Triangle Picking - Wolfram Mathworld）
 
 以上より、求める答えは $\binom{N}{2} - N + 2 + \binom{N}{4} \cdot \frac{25}{36}$ であるので、これを適切に実装することで AC が得られる。
-
-注記（取得時のメモ）: 本文では「凸四角形をなさない確率は 25/36」と書かれているが、証明内では $p=11/144$ から $1-4p=25/36$ を凸四角形となる確率として導いている。原文のまま保存した。
 
 想定解: 想定解法 (C++23) — AC

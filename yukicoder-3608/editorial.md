@@ -1,6 +1,6 @@
 # No.3608 Golden Steiner Tree 解説
 
-出典: https://yukicoder.me/problems/no/3608/editorial （2026-12-05、ログイン済み Chrome 経由で取得・再確認済み）
+出典: https://yukicoder.me/problems/no/3608/editorial
 
 ## グラフの形の考察
 

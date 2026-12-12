@@ -1,6 +1,6 @@
 # No.3552 Triangular Coloring 解説
 
-出典: https://yukicoder.me/problems/no/3552/editorial （2026-12-05、ログイン済み Chrome 経由で取得・再確認済み）
+出典: https://yukicoder.me/problems/no/3552/editorial
 
 三角形で構成されるグラフに対する四色定理を用いることで、この問題を解くことができる。
 

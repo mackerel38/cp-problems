@@ -1,6 +1,6 @@
 # No.3720 Balanced Reduction 解説
 
-出典: https://yukicoder.me/problems/no/3720/editorial （2026-12-05、ログイン済み Chrome 経由で取得）
+出典: https://yukicoder.me/problems/no/3720/editorial
 
 各辺 $e$ について、その辺を選んだ操作での $x$ の総和を $W_e$ とする。
 
