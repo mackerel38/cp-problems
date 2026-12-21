@@ -2,6 +2,7 @@
 
 - Platform: yukicoder
 - URL: https://yukicoder.me/problems/no/3901
+- Editorial URL: https://yukicoder.me/problems/no/3901/editorial
 
 ---
 
