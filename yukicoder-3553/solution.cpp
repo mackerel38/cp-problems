@@ -6,10 +6,10 @@ using namespace atcoder;
 using mint = modint998244353;
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
     int n, q; cin >> n >> q;
+	
     set<long long> s;
+	
     auto cnt = [&](long long x) -> long long {
     	long long re = 0;
     	vector<vector<int>> v = {
@@ -26,12 +26,14 @@ int main() {
     	}
     	return re;
     };
+	
     mint ans = 0;
     for (int i=0; i<n; i++) {
     	long long x; cin >> x;
     	s.insert(x);
     	ans += cnt(x);
     }
+	
     while (q--) {
     	int t; long long x; cin >> t >> x;
     	if (t == 1) {

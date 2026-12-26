@@ -231,124 +231,75 @@ using ll = long long;
 using pll = pair<ll, ll>;
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int n;
-    ll r, b;
-    cin >> n >> r >> b;
-
+    int n, q; ll r, b; cin >> n >> r >> b >> q;
+	
     UnweightedGraph g(n);
     vector<ll> dr(n), db(n);
-
-    for (ll i = 1; i <= n; i++) {
-        ll a = (i + isqrt(5 * i * i)) / 2;
-        ll c = i + a;
-
-        int p = int(i - 1);
-
-        if (a != i && a <= n) {
-            int v = int(a - 1);
-
-            g[p].push_back(v);
-            g[v].push_back(p);
-
-            dr[v] = dr[p] + 1;
-            db[v] = db[p];
+    for (ll i=0; i<n; i++) {
+		ll x = i + 1;
+        ll y = (x + isqrt(5 * x * x))/2 - 1;
+        ll z = x + y;
+        if (y!=i && y<n) {
+            g[i].push_back(y);
+            g[y].push_back(i);
+            dr[y] = dr[i] + 1;
+            db[y] = db[i];
         }
-
-        if (c <= n) {
-            int v = int(c - 1);
-
-            g[p].push_back(v);
-            g[v].push_back(p);
-
-            dr[v] = dr[p];
-            db[v] = db[p] + 1;
+        if (z < n) {
+            g[i].push_back(z);
+            g[z].push_back(i);
+            dr[z] = dr[i];
+            db[z] = db[i] + 1;
         }
     }
-
     EulerTour<UnweightedGraph> et(g, 0);
-
     vector<int> down(n);
-    for (int v = 0; v < n; v++) {
-        down[v] = et.idx(v).first;
-    }
-
-    auto d = [&](int u, int v) -> pll {
-        int w = et.lca(u, v);
-
-        return {
-            dr[u] + dr[v] - 2 * dr[w],
-            db[u] + db[v] - 2 * db[w],
-        };
+    for (int i=0; i<n; i++) down[i] = et.idx(i).first;
+    auto d = [&](int x, int y) -> pll {
+        int z = et.lca(x, y);
+        return { dr[x] + dr[y] - 2*dr[z], db[x] + db[y] - 2*db[z] };
     };
-
     set<pair<int, int>> white;
-
     ll cr = 0, cb = 0;
 
-    int q;
-    cin >> q;
-
     while (q--) {
-        int type;
-        ll x;
-        cin >> type >> x;
-
-        if (type == 1) {
-            int v = int(x - 1);
-            pair<int, int> key{down[v], v};
-
+        int t; ll x; cin >> t >> x;
+        if (t == 1) {
+			x--;
+            pair<int, int> key{down[x], x};
             auto it = white.lower_bound(key);
             bool is_white = it != white.end() && *it == key;
-
             if (!is_white) {
                 if (!white.empty()) {
                     auto next_it = (it == white.end() ? white.begin() : it);
-
                     auto prev_it = (it == white.begin() ? prev(white.end()) : prev(it));
-
                     int s = prev_it->second;
                     int t = next_it->second;
-
-                    auto [svr, svb] = d(s, v);
-                    auto [vtr, vtb] = d(v, t);
+                    auto [svr, svb] = d(s, x);
+                    auto [vtr, vtb] = d(x, t);
                     auto [str, stb] = d(s, t);
-
                     cr += (svr + vtr - str) / 2;
                     cb += (svb + vtb - stb) / 2;
                 }
-
                 white.insert(key);
             } else {
-                if (white.size() >= 2) {
+                if (2 <= white.size()) {
                     auto next_it = next(it);
-                    if (next_it == white.end()) {
-                        next_it = white.begin();
-                    }
-
+                    if (next_it == white.end()) next_it = white.begin();
                     auto prev_it = (it == white.begin() ? prev(white.end()) : prev(it));
-
                     int s = prev_it->second;
                     int t = next_it->second;
-
-                    auto [svr, svb] = d(s, v);
-                    auto [vtr, vtb] = d(v, t);
+                    auto [svr, svb] = d(s, x);
+                    auto [vtr, vtb] = d(x, t);
                     auto [str, stb] = d(s, t);
-
                     cr -= (svr + vtr - str) / 2;
                     cb -= (svb + vtb - stb) / 2;
                 }
-
                 white.erase(it);
             }
-        } else if (type == 2) {
-            r = x;
-        } else {
-            b = x;
         }
-
-        cout << r * cr + b * cb << '\n';
+		else if (t == 2) r = x;
+        else b = x;
+        cout << r*cr + b*cb << '\n';
     }
 }

@@ -8,24 +8,73 @@ $N = 3$ のとき、$3$ 点は確率 $1$ で三角形をなし、正方形はそ
 
 以下、$4 \le N$ とする。
 
-平面グラフを考えると、求める答えはオイラーの定理より $E - V + 2$ と等しい。ここで $E$ は線分が交点で分割された後の本数、$V$ は元の点 $N$ 個と、線分の交点の数である。また、交点 $1$ つにつき交差する $2$ 本の線分がそれぞれ $1$ 本ずつ増えるので、交点数を $X$ とすると $V = N + X$、$E = \binom{N}{2} + 2X$ が成り立つ。
+平面グラフを考えると、求める答えはオイラーの定理より $E - V + 2$ と等しい。ここで $E$ は線分が交点で分割された後の本数、$V$ は元の点 $N$ 個と、線分の交点の数である。また、交点 $1$ つにつき交差する $2$ 本の線分がそれぞれ $1$ 本ずつ増えるので、交点数を $X$ とすると $V = N + X$、$E = \dbinom{N}{2} + 2X$ が成り立つ。
 
-$X$ の期待値を求める。異なる $4$ 点を選んだとき、その $4$ 点が凸四角形をなすことと、その四角形の対角線が交差することは同値である。
+$X$ の期待値を求める。正方形の異なる $4$ 点を独立かつ一様ランダムに選んだとき、その $4$ 点が凸四角形をなすことと、その四角形の対角線が交わることは同値である。
 
-異なる $4$ 点を選んだとき、それらが凸四角形をなさない確率は $\frac{25}{36}$ である。よって、$X$ の期待値は $\binom{N}{4} \cdot \frac{25}{36}$ である。
+以下の定理を示す：
 
-▼ 確率が $\frac{25}{36}$ になることの証明
+> 正方形の異なる $4$ 点を独立かつ一様ランダム選んだとき、それらが凸四角形をなさない確率は $\dfrac{25}{36}$ である。
 
-異なる $4$ 点を順に $A, B, C, D$ とする。まず、三角形 $ABC$ の内部に $D$ が入る確率を $p$ とおくと、対称性より凸四角形となる確率は $1 - 4p$ である。
+証明：
 
-ここで、$A, B, C$ を固定したとき、$D$ が三角形 $ABC$ の内部に入る確率は、その三角形の面積に等しい。したがって、$p$ は正方形内の 3 点が作る三角形の面積の期待値に一致する。
+> 面積が $1$ である正方形の内部でランダムに選んだ $3$ 点がなす三角形の面積を $S$ とする。
+>
+> $4$ 点のうちから $1$ 点を選び、他の $3$ 点がなす三角形の内部にある確率を考えると、 $P = 1 - 4 \cdot \mathbb{E}[S]$ となる。
+>
+> $\mathbb{E}[S]$ を求める。
+>
+> 点 $P_1 = (x_1, y_1), P_2 = (x_2, y_2), P_3 = (x_3, y_3)$ がなす三角形の面積 $S$ は、
+>
+> $$
+S = \dfrac{1}{2}\left|\det{\begin{pmatrix}x_2-x_1 & x_3-x_1 \\ y_2-y_1 & y_3-y_1\end{pmatrix}}\right|
+$$
+>
+> $x_1 < x_2 < x_3$ とする。
+>
+> $$
+\begin{aligned}
+\dfrac{1}{2}\left|\det{\begin{pmatrix}x_2-x_1 & x_3-x_1 \\ y_2-y_1 & y_3-y_1\end{pmatrix}}\right|
+&= \dfrac{1}{2} \left| (x_2-x_1)y_3 - (x_2-x_1)y_1 - (x_3-x_1)y_2 + (x_3-x_1)y_1 \right| \\
+&= \dfrac{x_3-x_1}{2} \left| y_2 - \dfrac{x_2-x_1}{x_3-x_1}y_3 - \dfrac{x_3-x_2}{x_3-x_1}y_1 \right| \\
 
-以下、その期待値を求める。3 点を $(X_i, Y_i)$ $(i = 1, 2, 3)$ とし、$X$ 座標を小さい順に並べる。差分を $a = X_2 - X_1$、$b = X_3 - X_2$、$s = a + b$、$t = a / (a + b)$ とおくと、三角形の面積 $S$ は $S = \frac{s}{2} \left| Y_2 - \left( (1-t)Y_1 + tY_3 \right) \right|$ と表せる。ここで $Y_1, Y_2, Y_3$ は独立な一様乱数なので、計算すると $E[S \mid s, t] = \frac{s}{2} \left( \frac{(1-t)^2 + t^2}{3} + \frac{t(1-t)}{2} \right)$ となる。さらに、$(s, t)$ の分布を用いて積分すると $E[S] = \frac{11}{144}$ が得られる。
+\mathbb{E}\left[\left| y_2 - \dfrac{x_2-x_1}{x_3-x_1}y_3 - \dfrac{x_3-x_2}{x_3-x_1}y_1 \right|\right]
+&= \mathbb{E}\Biggl[\int_{\frac{x_2-x_1}{x_3-x_1}y_3 + \frac{x_3-x_2}{x_3-x_1}y_1}^1\left(y_2-\dfrac{x_2-x_1}{x_3-x_1}y_3 - \dfrac{x_3-x_2}{x_3-x_1}y_1\right)\,\mathrm{d}y_2 - \int_0^{\frac{x_2-x_1}{x_3-x_1}y_3 + \frac{x_3-x_2}{x_3-x_1}y_1}\left(y_2-\dfrac{x_2-x_1}{x_3-x_1}y_3 - \dfrac{x_3-x_2}{x_3-x_1}y_1\right)\,\mathrm{d}y_2\Biggr] \\
+&= \mathbb{E}\left[\left(\dfrac{x_2-x_1}{x_3-x_1}y_3 + \dfrac{x_3-x_2}{x_3-x_1}y_1\right)^2\right]-\mathbb{E}\left[\dfrac{x_2-x_1}{x_3-x_1}y_3 + \dfrac{x_3-x_2}{x_3-x_1}y_1\right]+\dfrac{1}{12} \\
 
-よって $p = \frac{11}{144}$ であり、求める確率は $1 - 4 \cdot \frac{11}{144} = \frac{25}{36}$ となる。
+\mathbb{E}\left[\dfrac{x_2-x_1}{x_3-x_1}y_3 + \dfrac{x_3-x_2}{x_3-x_1}y_1\right]
+&= \int_0^1\int_{x_1}^1\int_{x_2}^1\int_0^1\int_0^1\left(\dfrac{x_2-x_1}{x_3-x_1}y_3 + \dfrac{x_3-x_2}{x_3-x_1}y_1\right)\,\mathrm{d}y_3\,\mathrm{d}y_1\,\mathrm{d}x_3\,\mathrm{d}x_2\,\mathrm{d}x_1 \\
+&= \int_0^1\int_{x_1}^1\int_{x_2}^1\left(\dfrac{x_2-x_1}{x_3-x_1}\int_0^1y_3\,\mathrm{d}y_3 +\dfrac{x_3-x_2}{x_3-x_1}\int_0^1y_1\,\mathrm{d}y_1\right)\,\mathrm{d}x_3\,\mathrm{d}x_2\,\mathrm{d}x_1 \\
+&= \int_0^1\int_{x_1}^1\int_{x_2}^1\dfrac{1}{2}\,\mathrm{d}x_3\,\mathrm{d}x_2\,\mathrm{d}x_1 \\
+&= \dfrac{1}{12}
+\end{aligned}
+$$
+>
+> すなわち
+>
+> $$
+\begin{aligned}
+\mathbb{E}\left[\dfrac{x_3-x_1}{2}\left| y_2 - \dfrac{x_2-x_1}{x_3-x_1}y_3 - \dfrac{x_3-x_2}{x_3-x_1}y_1 \right|\right]
+&= \mathbb{E}\left[\dfrac{x_3-x_1}{2}\left(\dfrac{x_2-x_1}{x_3-x_1}y_3 + \dfrac{x_3-x_2}{x_3-x_1}y_1\right)^2\right] \\
+&= \dfrac{1}{2}\int_0^1\int_{x_1}^1\int_{x_2}^1\int_0^1\int_0^1\dfrac{(x_2-x_1)^2y_3^2 + 2(x_2-x_1)(x_3-x_2)y_3y_1+(x_3-x_2)^2y_1^2}{x_3-x_1}\,\mathrm{d}y_3\,\mathrm{d}y_1\,\mathrm{d}x_3\,\mathrm{d}x_2\,\mathrm{d}x_1 \\
+&= \dfrac{1}{2}\int_0^1\int_{x_1}^1\int_{x_2}^1\dfrac{\frac{(x_2-x_1)^2}{3} + \frac{(x_2-x_1)(x_3-x_2)}{2}+\frac{(x_3-x_2)^2}{3}}{x_3-x_1}\,\mathrm{d}x_3\,\mathrm{d}x_2\,\mathrm{d}x_1 \\
+&= \dfrac{1}{2}\int_0^1\int_{x_1}^1\int_{x_1}^{x_3}\dfrac{\frac{(x_2-x_1)^2}{3} + \frac{(x_2-x_1)(x_3-x_2)}{2}+\frac{(x_3-x_2)^2}{3}}{x_3-x_1}\,\mathrm{d}x_2\,\mathrm{d}x_3\,\mathrm{d}x_1 \\
+&= \dfrac{11}{72}\int_0^1\int_{x_1}^1(x_3-x_1)^2\,\mathrm{d}x_3\,\mathrm{d}x_1 \\
+&= \dfrac{11}{72}\int_0^1\dfrac{(1-x_1)^3}{3}\,\mathrm{d}x_1 \\
+&= \dfrac{11}{864}
+\end{aligned}
+$$
+>
+> 対称性から、$x_1 < x_2 < x_3$ の制約を外すと $\mathbb{E}[S] = 6 \cdot \dfrac{11}{864} = \dfrac{11}{144}$ を得る。
+> 
+> よって、$P = 1 - 4 \cdot \dfrac{11}{144} = \dfrac{25}{36}$ が示された。
+> 
+> (参考: [Square Triangle Picking - Wolfram Mathworld](https://mathworld.wolfram.com/SquareTrianglePicking.html))
 
-（参考：Square Triangle Picking - Wolfram Mathworld）
+定理より、$X$ の期待値は $\dbinom{N}{4} \cdot \dfrac{25}{36}$ である。
 
-以上より、求める答えは $\binom{N}{2} - N + 2 + \binom{N}{4} \cdot \frac{25}{36}$ であるので、これを適切に実装することで AC が得られる。
+以上より、求める答えは $\dbinom{N}{2} - N + 2 + \dbinom{N}{4} \cdot \dfrac{25}{36}$ であるので、$O(1)$ でこの問題を解くことができる。
 
-想定解: 想定解法 (C++23) — AC
+想定解: 想定解法 (C++23) — https://yukicoder.me/submissions/1208428
+
+想定解: 想定解法 (PyPy3) — https://yukicoder.me/submissions/1208431
